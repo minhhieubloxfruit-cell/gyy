@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>mit yeuu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: #ffd6e8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CHỮ NHỎ HƠN + TỰ CO GIÃN */
+    .center-text,
+    .love-text {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: bold;
+    }
+
+    .center-text {
+      position: absolute;
+      color: #ff4d88;
+      cursor: pointer;
+      user-select: none;
+      animation: pulse 1.4s infinite;
+      filter: blur(0.5px);
+      text-shadow:
+        0 0 6px rgba(255, 77, 136, 0.6),
+        0 0 14px rgba(255, 150, 190, 0.5),
+        0 0 22px rgba(255, 210, 225, 0.4);
+      padding: 16px 32px;
+      border-radius: 20px;
+    }
+
+    .center-text:hover {
+      filter: blur(0);
+      transform: scale(1.08);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .vanish {
+      animation: blurShakeFade 1s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes blurShakeFade {
+      0% { opacity: 1; transform: scale(1); filter: blur(0); }
+      40% { transform: scale(1.2); filter: blur(4px); }
+      60% { transform: scale(1.4); filter: blur(8px); opacity: 0.6; }
+      100% { opacity: 0; transform: scale(2); filter: blur(18px); }
+    }
+
+    .love-text {
+      position: absolute;
+      color: #ff2f92;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1s ease;
+      filter: blur(6px);
+      text-shadow:
+        0 0 8px rgba(255, 47, 146, 0.6),
+        0 0 16px rgba(255, 120, 180, 0.5),
+        0 0 24px rgba(255, 200, 220, 0.4);
+    }
+
+    .love-text.show {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .heart {
+      position: absolute;
+      top: -30px;
+      color: #ff7fbf;
+      animation: fall linear forwards;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="startText" class="center-text">YEUU MITTT</div>
+  <div id="loveText" class="love-text">MITTT DIENNNNNN</div>
+
+  <script>
+    const startText = document.getElementById('startText');
+    const loveText = document.getElementById('loveText');
+
+    startText.addEventListener('click', () => {
+      startText.classList.add('vanish');
+
+      setTimeout(() => {
+        startText.style.display = 'none';
+        loveText.classList.add('show');
+        startHearts();
+      }, 1000);
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 14 + 12 + 'px';
+        heart.style.animationDuration = Math.random() * 4 + 5 + 's';
+        heart.style.filter = `blur(${Math.random() * 2 + 1}px)`;
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 9000);
+      }, 300);
+    }
+  </script>
+</body>
+</html>
